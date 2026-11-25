@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AbokiFx-bdc.Application/AbokiFx-bdc.Application.csproj" />
+  <Project Path="AbokiFx-bdc.Domain/AbokiFx-bdc.Domain.csproj" />
+  <Project Path="AbokiFx-bdc.Infrastructure/AbokiFx-bdc.Infrastructure.csproj" />
+  <Project Path="AbokiFx-bdc.SharedKernel/AbokiFx-bdc.SharedKernel.csproj" />
+  <Project Path="AbokiFx-bdc/AbokiFx-bdc.csproj" />
+</Solution>
