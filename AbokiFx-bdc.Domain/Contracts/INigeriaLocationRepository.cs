@@ -4,9 +4,11 @@ namespace AbokiFx_bdc.Domain.Contracts
 {
     public interface INigeriaLocationRepository
     {
-        Task<List<NigeriaState>> GetAllStatesWithLgasAsync();
-        Task<NigeriaState?> GetStateByIdAsync(int stateId);
+        Task<List<NigeriaState>> GetAllStatesAsync();
+        Task<NigeriaState?> GetStateByIdAsync(int id);
         Task<NigeriaState?> GetStateByNameAsync(string stateName);
-        Task<List<NigeriaLga>> GetLgasByStateIdAsync(int stateId);
+        Task AddStateAsync(NigeriaState state);
+        void UpdateState(NigeriaState state);
+        void DeleteState(NigeriaState state);
     }
 }

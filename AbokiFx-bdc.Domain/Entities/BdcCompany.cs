@@ -29,5 +29,6 @@ namespace AbokiFx_bdc.Domain.Entities
         // Navigation properties
         public ICollection<AbokiFxUser> Users { get; set; } = new List<AbokiFxUser>();
         public ICollection<BdcDocument> Documents { get; set; } = new List<BdcDocument>();
+        public ICollection<Wallet> Wallets { get; set; } = new List<Wallet>();
     }
 }

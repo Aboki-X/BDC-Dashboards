@@ -1,4 +1,5 @@
 using AbokiFx_bdc.Application.Contracts;
+using AbokiFx_bdc.Application.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AbokiFx_bdc.Controllers
@@ -15,7 +16,7 @@ namespace AbokiFx_bdc.Controllers
         }
 
         /// <summary>
-        /// Returns all 36 Nigerian states + FCT (with LGAs if seeded).
+        /// Returns all configured Nigerian states.
         /// Used in the BDC sign-up form state dropdown.
         /// </summary>
         [HttpGet("states")]
@@ -26,22 +27,32 @@ namespace AbokiFx_bdc.Controllers
         }
 
         /// <summary>
-        /// Returns a single state with its LGAs.
+        /// Adds a new supported Nigerian state.
         /// </summary>
-        [HttpGet("states/{stateId:int}")]
-        public async Task<IActionResult> GetState(int stateId)
+        [HttpPost("states")]
+        public async Task<IActionResult> AddState([FromBody] SaveNigeriaStateDto dto)
         {
-            var result = await _locationService.GetStateByIdAsync(stateId);
+            var result = await _locationService.AddStateAsync(dto);
             return StatusCode(result.Code, result);
         }
 
         /// <summary>
-        /// Returns all LGAs for a given state.
+        /// Updates an existing Nigerian state.
         /// </summary>
-        [HttpGet("states/{stateId:int}/lgas")]
-        public async Task<IActionResult> GetLgas(int stateId)
+        [HttpPut("states/{id:int}")]
+        public async Task<IActionResult> UpdateState(int id, [FromBody] SaveNigeriaStateDto dto)
         {
-            var result = await _locationService.GetLgasByStateIdAsync(stateId);
+            var result = await _locationService.UpdateStateAsync(id, dto);
+            return StatusCode(result.Code, result);
+        }
+
+        /// <summary>
+        /// Deletes a Nigerian state.
+        /// </summary>
+        [HttpDelete("states/{id:int}")]
+        public async Task<IActionResult> DeleteState(int id)
+        {
+            var result = await _locationService.DeleteStateAsync(id);
             return StatusCode(result.Code, result);
         }
     }

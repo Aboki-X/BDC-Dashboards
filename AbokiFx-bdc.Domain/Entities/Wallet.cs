@@ -6,16 +6,22 @@ namespace AbokiFx_bdc.Domain.Entities
     {
         public string Id { get; set; } = Guid.NewGuid().ToString();
 
-        public string UserId { get; set; }
+        // Optional User ID if wallet is owned by an individual user
+        public string? UserId { get; set; }
+        public AbokiFxUser? User { get; set; }
 
-        public string WalletNumber { get; set; }
-        public WalletType WalletType { get; set; }
+        // Optional Company ID if wallet is owned by a BDC company (company wallet, not tied to user)
+        public string? BdcCompanyId { get; set; }
+        public BdcCompany? BdcCompany { get; set; }
 
-        public decimal Balance { get; set; }
+        public string WalletNumber { get; set; } = string.Empty;
+        public WalletType WalletType { get; set; } = WalletType.Both;
 
-        public string Currency { get; set; }
+        public decimal Balance { get; set; } = 0m;
 
-        public Status Status { get; set; } // e.g., "Active", "Suspended"
+        public string Currency { get; set; } = "NGN";
+
+        public Status Status { get; set; } = Status.Active; // e.g., "Active", "Suspended"
 
         public string? WalletReference { get; set; }
         public string? AccountNumber { get; set; }
@@ -25,8 +31,6 @@ namespace AbokiFx_bdc.Domain.Entities
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public AbokiFxUser User { get; set; }
-
-        public ICollection<Transaction> Transactions { get; set; }
+        public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
     }
 }

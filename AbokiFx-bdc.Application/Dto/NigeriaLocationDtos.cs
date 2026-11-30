@@ -1,18 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AbokiFx_bdc.Application.Dto
 {
     public class NigeriaStateDto
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        public string Code { get; set; } = string.Empty;
-        public string Capital { get; set; } = string.Empty;
-        public List<NigeriaLgaDto> Lgas { get; set; } = new List<NigeriaLgaDto>();
     }
 
-    public class NigeriaLgaDto
+    public class SaveNigeriaStateDto
     {
-        public int Id { get; set; }
-        public int StateId { get; set; }
+        [Required(ErrorMessage = "State name is required")]
         public string Name { get; set; } = string.Empty;
     }
 }

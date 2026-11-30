@@ -12,9 +12,7 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
 
         public DbSet<BdcCompany> BdcCompanies { get; set; }
         public DbSet<BdcDocument> BdcDocuments { get; set; }
-        public DbSet<VerificationCode> VerificationCodes { get; set; }
         public DbSet<NigeriaState> NigeriaStates { get; set; }
-        public DbSet<NigeriaLga> NigeriaLgas { get; set; }
 
         public DbSet<Wallet> Wallets { get; set; }
         public DbSet<Card> Cards { get; set; }
@@ -29,6 +27,20 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            // BDC Identity tables
+            builder.Entity<AbokiFxUser>().ToTable("AspNetBDCUsers");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityRole>().ToTable("AspNetBDCRoles");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserRole<string>>().ToTable("AspNetBDCUserRoles");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserClaim<string>>().ToTable("AspNetBDCUserClaims");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserLogin<string>>().ToTable("AspNetBDCUserLogins");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>>().ToTable("AspNetBDCRoleClaims");
+            builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserToken<string>>().ToTable("AspNetBDCUserTokens");
+
+            // BDC-prefixed log tables
+            builder.Entity<PaystackApiLog>().ToTable("BdcPaystackApiLogs");
+            builder.Entity<QoreApiLog>().ToTable("BdcQoreApiLogs");
+            builder.Entity<UserActivityLog>().ToTable("BdcUserActivityLogs");
 
             // BDC Company configuration
             builder.Entity<BdcCompany>(entity =>
@@ -66,34 +78,12 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
                 entity.HasIndex(e => new { e.BdcCompanyId, e.DocumentType });
             });
 
-            // Verification Code configuration
-            builder.Entity<VerificationCode>(entity =>
-            {
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Email).IsRequired().HasMaxLength(256);
-                entity.Property(e => e.Code).IsRequired().HasMaxLength(10);
-                entity.HasIndex(e => new { e.Email, e.Purpose });
-            });
-
-            // Nigeria States & LGAs
+            // Nigeria States
             builder.Entity<NigeriaState>(entity =>
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-                entity.Property(e => e.Code).IsRequired().HasMaxLength(10);
                 entity.HasIndex(e => e.Name).IsUnique();
-
-                entity.HasMany(e => e.Lgas)
-                    .WithOne(l => l.State)
-                    .HasForeignKey(l => l.StateId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
-
-            builder.Entity<NigeriaLga>(entity =>
-            {
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Name).IsRequired().HasMaxLength(150);
-                entity.HasIndex(e => new { e.StateId, e.Name });
             });
 
             // Wallet configuration
@@ -101,17 +91,31 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Balance).HasPrecision(18, 4);
-                entity.HasIndex(e => new { e.UserId, e.Currency }).IsUnique();
+                entity.Property(e => e.WalletNumber).IsRequired().HasMaxLength(50);
+                entity.Property(e => e.Currency).IsRequired().HasMaxLength(10);
+                entity.Property(e => e.UserId).IsRequired(false);
+                entity.Property(e => e.BdcCompanyId).IsRequired(false);
+
+                entity.HasIndex(e => new { e.UserId, e.Currency });
+                entity.HasIndex(e => new { e.BdcCompanyId, e.Currency });
 
                 entity.HasOne(w => w.User)
                     .WithMany(u => u.Wallets)
                     .HasForeignKey(w => w.UserId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(w => w.BdcCompany)
+                    .WithMany(c => c.Wallets)
+                    .HasForeignKey(w => w.BdcCompanyId)
+                    .IsRequired(false)
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
             // Transaction configuration
             builder.Entity<Transaction>(entity =>
             {
+                entity.ToTable("BdcTransactions");
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Amount).HasPrecision(18, 4);
                 entity.HasIndex(e => e.Reference).IsUnique();
@@ -153,43 +157,8 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
         {
             var states = new[]
             {
-                new NigeriaState { Id = 1, Name = "Abia", Code = "AB", Capital = "Umuahia" },
-                new NigeriaState { Id = 2, Name = "Adamawa", Code = "AD", Capital = "Yola" },
-                new NigeriaState { Id = 3, Name = "Akwa Ibom", Code = "AK", Capital = "Uyo" },
-                new NigeriaState { Id = 4, Name = "Anambra", Code = "AN", Capital = "Awka" },
-                new NigeriaState { Id = 5, Name = "Bauchi", Code = "BA", Capital = "Bauchi" },
-                new NigeriaState { Id = 6, Name = "Bayelsa", Code = "BY", Capital = "Yenagoa" },
-                new NigeriaState { Id = 7, Name = "Benue", Code = "BE", Capital = "Makurdi" },
-                new NigeriaState { Id = 8, Name = "Borno", Code = "BO", Capital = "Maiduguri" },
-                new NigeriaState { Id = 9, Name = "Cross River", Code = "CR", Capital = "Calabar" },
-                new NigeriaState { Id = 10, Name = "Delta", Code = "DE", Capital = "Asaba" },
-                new NigeriaState { Id = 11, Name = "Ebonyi", Code = "EB", Capital = "Abakaliki" },
-                new NigeriaState { Id = 12, Name = "Edo", Code = "ED", Capital = "Benin City" },
-                new NigeriaState { Id = 13, Name = "Ekiti", Code = "EK", Capital = "Ado-Ekiti" },
-                new NigeriaState { Id = 14, Name = "Enugu", Code = "EN", Capital = "Enugu" },
-                new NigeriaState { Id = 15, Name = "Federal Capital Territory", Code = "FC", Capital = "Abuja" },
-                new NigeriaState { Id = 16, Name = "Gombe", Code = "GO", Capital = "Gombe" },
-                new NigeriaState { Id = 17, Name = "Imo", Code = "IM", Capital = "Owerri" },
-                new NigeriaState { Id = 18, Name = "Jigawa", Code = "JI", Capital = "Dutse" },
-                new NigeriaState { Id = 19, Name = "Kaduna", Code = "KD", Capital = "Kaduna" },
-                new NigeriaState { Id = 20, Name = "Kano", Code = "KN", Capital = "Kano" },
-                new NigeriaState { Id = 21, Name = "Katsina", Code = "KT", Capital = "Katsina" },
-                new NigeriaState { Id = 22, Name = "Kebbi", Code = "KE", Capital = "Birnin Kebbi" },
-                new NigeriaState { Id = 23, Name = "Kogi", Code = "KO", Capital = "Lokoja" },
-                new NigeriaState { Id = 24, Name = "Kwara", Code = "KW", Capital = "Ilorin" },
-                new NigeriaState { Id = 25, Name = "Lagos", Code = "LA", Capital = "Ikeja" },
-                new NigeriaState { Id = 26, Name = "Nasarawa", Code = "NA", Capital = "Lafia" },
-                new NigeriaState { Id = 27, Name = "Niger", Code = "NI", Capital = "Minna" },
-                new NigeriaState { Id = 28, Name = "Ogun", Code = "OG", Capital = "Abeokuta" },
-                new NigeriaState { Id = 29, Name = "Ondo", Code = "ON", Capital = "Akure" },
-                new NigeriaState { Id = 30, Name = "Osun", Code = "OS", Capital = "Osogbo" },
-                new NigeriaState { Id = 31, Name = "Oyo", Code = "OY", Capital = "Ibadan" },
-                new NigeriaState { Id = 32, Name = "Plateau", Code = "PL", Capital = "Jos" },
-                new NigeriaState { Id = 33, Name = "Rivers", Code = "RI", Capital = "Port Harcourt" },
-                new NigeriaState { Id = 34, Name = "Sokoto", Code = "SO", Capital = "Sokoto" },
-                new NigeriaState { Id = 35, Name = "Taraba", Code = "TA", Capital = "Jalingo" },
-                new NigeriaState { Id = 36, Name = "Yobe", Code = "YO", Capital = "Damaturu" },
-                new NigeriaState { Id = 37, Name = "Zamfara", Code = "ZA", Capital = "Gusau" }
+                new NigeriaState { Id = 15, Name = "Federal Capital Territory" },
+                new NigeriaState { Id = 25, Name = "Lagos" }
             };
 
             builder.Entity<NigeriaState>().HasData(states);

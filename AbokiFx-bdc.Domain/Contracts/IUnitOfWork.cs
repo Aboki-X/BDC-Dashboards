@@ -12,7 +12,6 @@ namespace AbokiFx_bdc.Domain.Contracts
         IUserActivityLogRepository UserActivityLogs { get; }
         ICardRepository Cards { get; }
         IBdcCompanyRepository BdcCompanies { get; }
-        IVerificationCodeRepository VerificationCodes { get; }
         IBdcDocumentRepository BdcDocuments { get; }
         INigeriaLocationRepository NigeriaLocations { get; }
         Task<int> CommitAsync();
