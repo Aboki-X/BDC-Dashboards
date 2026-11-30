@@ -1,11 +1,11 @@
 using AbokiFx_bdc.Application.Contracts;
+using AbokiFx_bdc.Application.Services;
 using AbokiFx_bdc.Domain.Constants;
 using AbokiFx_bdc.Domain.Contracts;
 using AbokiFx_bdc.Domain.Entities;
 using AbokiFx_bdc.Domain.Enums;
 using AbokiFx_bdc.Infrastructure.Persistence.DataContext;
 using AbokiFx_bdc.Infrastructure.Persistence.Repositories;
-using AbokiFx_bdc.Infrastructure.Services;
 using AbokiFx_bdc.SharedKernel.Utilities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -68,16 +68,25 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
             });
         }
 
-        public static void AddApplicationServices(this IServiceCollection services)
+        public static void AddApplicationServices(this IServiceCollection services, IConfiguration? configuration = null)
         {
+            services.AddMemoryCache();
+
+            if (configuration != null)
+            {
+                services.Configure<AbokiFx_bdc.Application.Configs.ZeptoMailConfig>(configuration.GetSection("ZeptoMail"));
+            }
+
             // Unit of Work + Repositories
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IAuthRepository, AuthRepository>();
 
             // Application services
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IBdcCompanyService, BdcCompanyService>();
             services.AddScoped<ILocationService, LocationService>();
             services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IOtpService, OtpService>();
         }
 
         public static IHostBuilder UseSerilogLogging(this IHostBuilder builder)
@@ -151,31 +160,6 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
                     throw new Exception("Failed to create admin user: " + string.Join(", ", result.Errors.Select(e => e.Description)));
 
                 await userManager.AddToRoleAsync(adminUser, adminRole);
-            }
-
-            // Ensure admin has an NGN wallet
-            var existingWallets = context.Wallets.Where(w => w.UserId == adminUser.Id).ToList();
-            if (!existingWallets.Any(w => w.Currency == "NGN"))
-            {
-                context.Wallets.Add(new Wallet
-                {
-                    UserId = adminUser.Id,
-                    WalletNumber = StaticMethod.GenerateWalletNumber(),
-                    Balance = 0m,
-                    Currency = "NGN",
-                    Status = Status.Active,
-                    WalletType = WalletType.Both
-                });
-
-                try
-                {
-                    await context.SaveChangesAsync();
-                }
-                catch (DbUpdateException dbEx)
-                    when (dbEx.InnerException?.Message.Contains("Duplicate entry", StringComparison.OrdinalIgnoreCase) == true)
-                {
-                    // Safe to ignore — wallet seeded in a previous run
-                }
             }
         }
     }

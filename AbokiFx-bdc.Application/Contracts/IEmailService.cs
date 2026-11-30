@@ -2,7 +2,7 @@ namespace AbokiFx_bdc.Application.Contracts
 {
     public interface IEmailService
     {
-        Task SendEmailAsync(string toEmail, string subject, string body);
-        Task SendVerificationCodeEmailAsync(string toEmail, string code);
+        Task<bool> SendEmailAsync(string recipientEmail, string subject, string htmlContent, string plainContent = "");
+        Task<bool> SendVerificationCodeEmailAsync(string toEmail, string code);
     }
 }

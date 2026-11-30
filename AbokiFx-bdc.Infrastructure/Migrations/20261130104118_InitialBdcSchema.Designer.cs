@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AbokiFx_bdc.Infrastructure.Migrations
 {
     [DbContext(typeof(AbokiFxContext))]
-    [Migration("20261125205311_InitialBdcRegistration")]
-    partial class InitialBdcRegistration
+    [Migration("20261130104118_InitialBdcSchema")]
+    partial class InitialBdcSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -108,7 +108,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex");
 
-                    b.ToTable("AspNetUsers", (string)null);
+                    b.ToTable("AspNetBDCUsers", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcCompany", b =>
@@ -341,29 +341,6 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.ToTable("CurrencyPairs");
                 });
 
-            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.NigeriaLga", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("varchar(150)");
-
-                    b.Property<int>("StateId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("StateId", "Name");
-
-                    b.ToTable("NigeriaLgas");
-                });
-
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.NigeriaState", b =>
                 {
                     b.Property<int>("Id")
@@ -371,15 +348,6 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Capital")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -396,262 +364,13 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
-                            Capital = "Umuahia",
-                            Code = "AB",
-                            Name = "Abia"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Capital = "Yola",
-                            Code = "AD",
-                            Name = "Adamawa"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Capital = "Uyo",
-                            Code = "AK",
-                            Name = "Akwa Ibom"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Capital = "Awka",
-                            Code = "AN",
-                            Name = "Anambra"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Capital = "Bauchi",
-                            Code = "BA",
-                            Name = "Bauchi"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Capital = "Yenagoa",
-                            Code = "BY",
-                            Name = "Bayelsa"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Capital = "Makurdi",
-                            Code = "BE",
-                            Name = "Benue"
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Capital = "Maiduguri",
-                            Code = "BO",
-                            Name = "Borno"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Capital = "Calabar",
-                            Code = "CR",
-                            Name = "Cross River"
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Capital = "Asaba",
-                            Code = "DE",
-                            Name = "Delta"
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Capital = "Abakaliki",
-                            Code = "EB",
-                            Name = "Ebonyi"
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Capital = "Benin City",
-                            Code = "ED",
-                            Name = "Edo"
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Capital = "Ado-Ekiti",
-                            Code = "EK",
-                            Name = "Ekiti"
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Capital = "Enugu",
-                            Code = "EN",
-                            Name = "Enugu"
-                        },
-                        new
-                        {
                             Id = 15,
-                            Capital = "Abuja",
-                            Code = "FC",
                             Name = "Federal Capital Territory"
                         },
                         new
                         {
-                            Id = 16,
-                            Capital = "Gombe",
-                            Code = "GO",
-                            Name = "Gombe"
-                        },
-                        new
-                        {
-                            Id = 17,
-                            Capital = "Owerri",
-                            Code = "IM",
-                            Name = "Imo"
-                        },
-                        new
-                        {
-                            Id = 18,
-                            Capital = "Dutse",
-                            Code = "JI",
-                            Name = "Jigawa"
-                        },
-                        new
-                        {
-                            Id = 19,
-                            Capital = "Kaduna",
-                            Code = "KD",
-                            Name = "Kaduna"
-                        },
-                        new
-                        {
-                            Id = 20,
-                            Capital = "Kano",
-                            Code = "KN",
-                            Name = "Kano"
-                        },
-                        new
-                        {
-                            Id = 21,
-                            Capital = "Katsina",
-                            Code = "KT",
-                            Name = "Katsina"
-                        },
-                        new
-                        {
-                            Id = 22,
-                            Capital = "Birnin Kebbi",
-                            Code = "KE",
-                            Name = "Kebbi"
-                        },
-                        new
-                        {
-                            Id = 23,
-                            Capital = "Lokoja",
-                            Code = "KO",
-                            Name = "Kogi"
-                        },
-                        new
-                        {
-                            Id = 24,
-                            Capital = "Ilorin",
-                            Code = "KW",
-                            Name = "Kwara"
-                        },
-                        new
-                        {
                             Id = 25,
-                            Capital = "Ikeja",
-                            Code = "LA",
                             Name = "Lagos"
-                        },
-                        new
-                        {
-                            Id = 26,
-                            Capital = "Lafia",
-                            Code = "NA",
-                            Name = "Nasarawa"
-                        },
-                        new
-                        {
-                            Id = 27,
-                            Capital = "Minna",
-                            Code = "NI",
-                            Name = "Niger"
-                        },
-                        new
-                        {
-                            Id = 28,
-                            Capital = "Abeokuta",
-                            Code = "OG",
-                            Name = "Ogun"
-                        },
-                        new
-                        {
-                            Id = 29,
-                            Capital = "Akure",
-                            Code = "ON",
-                            Name = "Ondo"
-                        },
-                        new
-                        {
-                            Id = 30,
-                            Capital = "Osogbo",
-                            Code = "OS",
-                            Name = "Osun"
-                        },
-                        new
-                        {
-                            Id = 31,
-                            Capital = "Ibadan",
-                            Code = "OY",
-                            Name = "Oyo"
-                        },
-                        new
-                        {
-                            Id = 32,
-                            Capital = "Jos",
-                            Code = "PL",
-                            Name = "Plateau"
-                        },
-                        new
-                        {
-                            Id = 33,
-                            Capital = "Port Harcourt",
-                            Code = "RI",
-                            Name = "Rivers"
-                        },
-                        new
-                        {
-                            Id = 34,
-                            Capital = "Sokoto",
-                            Code = "SO",
-                            Name = "Sokoto"
-                        },
-                        new
-                        {
-                            Id = 35,
-                            Capital = "Jalingo",
-                            Code = "TA",
-                            Name = "Taraba"
-                        },
-                        new
-                        {
-                            Id = 36,
-                            Capital = "Damaturu",
-                            Code = "YO",
-                            Name = "Yobe"
-                        },
-                        new
-                        {
-                            Id = 37,
-                            Capital = "Gusau",
-                            Code = "ZA",
-                            Name = "Zamfara"
                         });
                 });
 
@@ -707,7 +426,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PaystackApiLogs");
+                    b.ToTable("BdcPaystackApiLogs", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.QoreApiLog", b =>
@@ -762,7 +481,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("QoreApiLogs");
+                    b.ToTable("BdcQoreApiLogs", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.SavedAccount", b =>
@@ -846,7 +565,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("WalletId");
 
-                    b.ToTable("Transactions");
+                    b.ToTable("BdcTransactions", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.UserActivityLog", b =>
@@ -873,44 +592,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserActivityLogs");
-                });
-
-            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.VerificationCode", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("varchar(256)");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<bool>("IsUsed")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<int>("Purpose")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("UsedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Email", "Purpose");
-
-                    b.ToTable("VerificationCodes");
+                    b.ToTable("BdcUserActivityLogs", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Wallet", b =>
@@ -931,12 +613,16 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Property<string>("BankName")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("BdcCompanyId")
+                        .HasColumnType("varchar(255)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Currency")
                         .IsRequired()
-                        .HasColumnType("varchar(255)");
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<string>("Provider")
                         .HasColumnType("longtext");
@@ -945,12 +631,12 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("UserId")
-                        .IsRequired()
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("WalletNumber")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("WalletReference")
                         .HasColumnType("longtext");
@@ -960,8 +646,9 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId", "Currency")
-                        .IsUnique();
+                    b.HasIndex("BdcCompanyId", "Currency");
+
+                    b.HasIndex("UserId", "Currency");
 
                     b.ToTable("Wallets");
                 });
@@ -989,7 +676,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("RoleNameIndex");
 
-                    b.ToTable("AspNetRoles", (string)null);
+                    b.ToTable("AspNetBDCRoles", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1014,7 +701,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("AspNetRoleClaims", (string)null);
+                    b.ToTable("AspNetBDCRoleClaims", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -1039,7 +726,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserClaims", (string)null);
+                    b.ToTable("AspNetBDCUserClaims", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
@@ -1061,7 +748,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserLogins", (string)null);
+                    b.ToTable("AspNetBDCUserLogins", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
@@ -1076,7 +763,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("AspNetUserRoles", (string)null);
+                    b.ToTable("AspNetBDCUserRoles", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -1095,7 +782,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.HasKey("UserId", "LoginProvider", "Name");
 
-                    b.ToTable("AspNetUserTokens", (string)null);
+                    b.ToTable("AspNetBDCUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.AbokiFxUser", b =>
@@ -1155,17 +842,6 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("ToCurrency");
                 });
 
-            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.NigeriaLga", b =>
-                {
-                    b.HasOne("AbokiFx_bdc.Domain.Entities.NigeriaState", "State")
-                        .WithMany("Lgas")
-                        .HasForeignKey("StateId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("State");
-                });
-
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.SavedAccount", b =>
                 {
                     b.HasOne("AbokiFx_bdc.Domain.Entities.AbokiFxUser", "User")
@@ -1209,11 +885,17 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Wallet", b =>
                 {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany("Wallets")
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("AbokiFx_bdc.Domain.Entities.AbokiFxUser", "User")
                         .WithMany("Wallets")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("BdcCompany");
 
                     b.Navigation("User");
                 });
@@ -1287,11 +969,8 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("Documents");
 
                     b.Navigation("Users");
-                });
 
-            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.NigeriaState", b =>
-                {
-                    b.Navigation("Lgas");
+                    b.Navigation("Wallets");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Wallet", b =>

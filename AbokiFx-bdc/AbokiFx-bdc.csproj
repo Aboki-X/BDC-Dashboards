@@ -28,4 +28,8 @@
     <ProjectReference Include="..\AbokiFx-bdc.SharedKernel\AbokiFx-bdc.SharedKernel.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Logs\" />
+  </ItemGroup>
+
 </Project>

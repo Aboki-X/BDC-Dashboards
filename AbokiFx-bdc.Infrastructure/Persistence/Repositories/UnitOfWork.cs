@@ -1,15 +1,19 @@
 using AbokiFx_bdc.Domain.Contracts;
 using AbokiFx_bdc.Infrastructure.Persistence.DataContext;
+using Serilog;
 
 namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {
         private readonly AbokiFxContext _context;
+        private readonly ILogger _logger;
 
         public UnitOfWork(AbokiFxContext context)
         {
             _context = context;
+            _logger = Log.ForContext<UnitOfWork>();
+
             Wallets = new WalletRepository(_context);
             Transactions = new TransactionRepository(_context);
             Currencies = new CurrencyRepository(_context);
@@ -20,7 +24,6 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
             UserActivityLogs = new UserActivityLogRepository(_context);
             Cards = new CardRepository(_context);
             BdcCompanies = new BdcCompanyRepository(_context);
-            VerificationCodes = new VerificationCodeRepository(_context);
             BdcDocuments = new BdcDocumentRepository(_context);
             NigeriaLocations = new NigeriaLocationRepository(_context);
         }
@@ -35,18 +38,35 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
         public IUserActivityLogRepository UserActivityLogs { get; }
         public ICardRepository Cards { get; }
         public IBdcCompanyRepository BdcCompanies { get; }
-        public IVerificationCodeRepository VerificationCodes { get; }
         public IBdcDocumentRepository BdcDocuments { get; }
         public INigeriaLocationRepository NigeriaLocations { get; }
 
         public async Task<int> CommitAsync()
         {
-            return await _context.SaveChangesAsync();
+            try
+            {
+                _logger.Information("Committing transaction changes to database");
+                var result = await _context.SaveChangesAsync();
+                _logger.Information("Successfully committed {Count} change(s) to database", result);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Failed to commit database transaction");
+                throw;
+            }
         }
 
         public void Dispose()
         {
-            _context.Dispose();
+            try
+            {
+                _context.Dispose();
+            }
+            catch (Exception ex)
+            {
+                _logger.Error(ex, "Error occurred while disposing DbContext");
+            }
         }
     }
 }
