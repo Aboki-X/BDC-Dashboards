@@ -86,5 +86,93 @@ namespace AbokiFx_bdc.Controllers
             var result = await _bdcCompanyService.GetCompanyDocumentsAsync(userId);
             return StatusCode(result.Code, result);
         }
+
+        [HttpPut("draft")]
+        [Authorize(Roles = RoleConstants.BdcAdmin)]
+        public async Task<IActionResult> UpdateDraft([FromBody] UpdateBdcDraftDto dto)
+        {
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.UpdateDraftAsync(userId, dto);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpPost("submit")]
+        [Authorize(Roles = RoleConstants.BdcAdmin)]
+        public async Task<IActionResult> SubmitApplication()
+        {
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.SubmitApplicationAsync(userId);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpPost("respond-additional-info")]
+        [Authorize(Roles = RoleConstants.BdcAdmin)]
+        public async Task<IActionResult> RespondToAdditionalInfo([FromBody] RespondAdditionalInfoDto dto)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.RespondToAdditionalInfoAsync(userId, dto);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpGet("history")]
+        public async Task<IActionResult> GetHistory()
+        {
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.GetOwnHistoryAsync(userId);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpPost("branches")]
+        [Authorize(Roles = RoleConstants.BdcAdmin)]
+        public async Task<IActionResult> AddBranch([FromBody] CreateBdcBranchDto dto)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.AddBranchAsync(userId, dto);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpGet("branches")]
+        public async Task<IActionResult> GetBranches()
+        {
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.GetOwnBranchesAsync(userId);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpPost("directors")]
+        [Authorize(Roles = RoleConstants.BdcAdmin)]
+        public async Task<IActionResult> AddDirector([FromBody] CreateBdcDirectorDto dto)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.AddDirectorAsync(userId, dto);
+            return StatusCode(result.Code, result);
+        }
+
+        [HttpGet("directors")]
+        public async Task<IActionResult> GetDirectors()
+        {
+            var userId = GetUserId();
+            if (string.IsNullOrEmpty(userId)) return Unauthorized();
+
+            var result = await _bdcCompanyService.GetOwnDirectorsAsync(userId);
+            return StatusCode(result.Code, result);
+        }
     }
 }

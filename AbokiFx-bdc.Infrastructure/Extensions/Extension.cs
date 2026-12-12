@@ -66,11 +66,22 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
                         Encoding.UTF8.GetBytes(configuration["jwtSettings:Secret"] ?? "DefaultSuperSecretKeyForDevelopmentPurposesOnly123456"))
                 };
             });
+
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("BdcUserPolicy", policy =>
+                    policy.RequireRole(RoleConstants.BdcAdmin, RoleConstants.BdcStaff));
+                options.AddPolicy("BdcAdminPolicy", policy =>
+                    policy.RequireRole(RoleConstants.BdcAdmin));
+                options.AddPolicy("PlatformAdminPolicy", policy =>
+                    policy.RequireRole(RoleConstants.Admin));
+            });
         }
 
         public static void AddApplicationServices(this IServiceCollection services, IConfiguration? configuration = null)
         {
             services.AddMemoryCache();
+            services.AddHttpContextAccessor();
 
             if (configuration != null)
             {
@@ -87,6 +98,8 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
             services.AddScoped<ILocationService, LocationService>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IOtpService, OtpService>();
+            services.AddScoped<IAuditService, AuditService>();
+            services.AddScoped<ICurrentTenantService, CurrentTenantService>();
         }
 
         public static IHostBuilder UseSerilogLogging(this IHostBuilder builder)

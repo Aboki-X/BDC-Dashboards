@@ -1,4 +1,5 @@
 using AbokiFx_bdc.Domain.Contracts;
+using AbokiFx_bdc.Domain.Entities;
 using AbokiFx_bdc.Infrastructure.Persistence.DataContext;
 using Serilog;
 
@@ -25,6 +26,9 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
             Cards = new CardRepository(_context);
             BdcCompanies = new BdcCompanyRepository(_context);
             BdcDocuments = new BdcDocumentRepository(_context);
+            BdcBranches = new GenericRepository<BdcBranch>(_context);
+            BdcDirectors = new GenericRepository<BdcDirector>(_context);
+            BdcOnboardingHistories = new GenericRepository<BdcOnboardingHistory>(_context);
             NigeriaLocations = new NigeriaLocationRepository(_context);
         }
 
@@ -39,6 +43,9 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
         public ICardRepository Cards { get; }
         public IBdcCompanyRepository BdcCompanies { get; }
         public IBdcDocumentRepository BdcDocuments { get; }
+        public IGenericRepository<BdcBranch> BdcBranches { get; }
+        public IGenericRepository<BdcDirector> BdcDirectors { get; }
+        public IGenericRepository<BdcOnboardingHistory> BdcOnboardingHistories { get; }
         public INigeriaLocationRepository NigeriaLocations { get; }
 
         public async Task<int> CommitAsync()

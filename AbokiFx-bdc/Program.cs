@@ -115,10 +115,10 @@ try
 
 
     app.UseHttpsRedirection();
+    app.UseMiddleware<GlobalExceptionMiddleware>();
     app.UseCors("AllowAll");
     app.UseAuthentication();
     app.UseAuthorization();
-    app.UseMiddleware<GlobalExceptionMiddleware>();
     app.MapControllers();
 
     app.Run();
@@ -131,3 +131,5 @@ finally
 {
     Log.CloseAndFlush();
 }
+
+public partial class Program { }

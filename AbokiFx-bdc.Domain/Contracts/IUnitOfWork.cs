@@ -1,3 +1,5 @@
+using AbokiFx_bdc.Domain.Entities;
+
 namespace AbokiFx_bdc.Domain.Contracts
 {
     public interface IUnitOfWork : IDisposable
@@ -13,6 +15,9 @@ namespace AbokiFx_bdc.Domain.Contracts
         ICardRepository Cards { get; }
         IBdcCompanyRepository BdcCompanies { get; }
         IBdcDocumentRepository BdcDocuments { get; }
+        IGenericRepository<BdcBranch> BdcBranches { get; }
+        IGenericRepository<BdcDirector> BdcDirectors { get; }
+        IGenericRepository<BdcOnboardingHistory> BdcOnboardingHistories { get; }
         INigeriaLocationRepository NigeriaLocations { get; }
         Task<int> CommitAsync();
     }

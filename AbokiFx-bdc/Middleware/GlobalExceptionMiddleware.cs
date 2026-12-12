@@ -1,4 +1,5 @@
 using AbokiFx_bdc.Application.Dto;
+using AbokiFx_bdc.SharedKernel.Configurations.Exceptions;
 using Serilog;
 using System.Net;
 using System.Text.Json;
@@ -32,6 +33,7 @@ namespace AbokiFx_bdc.Middleware
         {
             var (statusCode, message) = exception switch
             {
+                BaseException baseEx => ((HttpStatusCode)baseEx.StatusCode, baseEx.Message),
                 ArgumentException or InvalidOperationException => (HttpStatusCode.BadRequest, exception.Message),
                 UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized access."),
                 KeyNotFoundException => (HttpStatusCode.NotFound, exception.Message),

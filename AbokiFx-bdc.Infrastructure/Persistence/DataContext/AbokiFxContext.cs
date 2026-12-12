@@ -12,6 +12,9 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
 
         public DbSet<BdcCompany> BdcCompanies { get; set; }
         public DbSet<BdcDocument> BdcDocuments { get; set; }
+        public DbSet<BdcBranch> BdcBranches { get; set; }
+        public DbSet<BdcDirector> BdcDirectors { get; set; }
+        public DbSet<BdcOnboardingHistory> BdcOnboardingHistories { get; set; }
         public DbSet<NigeriaState> NigeriaStates { get; set; }
 
         public DbSet<Wallet> Wallets { get; set; }
@@ -66,6 +69,50 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
                     .WithOne(d => d.BdcCompany)
                     .HasForeignKey(d => d.BdcCompanyId)
                     .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasMany(e => e.Branches)
+                    .WithOne(b => b.BdcCompany)
+                    .HasForeignKey(b => b.BdcCompanyId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasMany(e => e.Directors)
+                    .WithOne(d => d.BdcCompany)
+                    .HasForeignKey(d => d.BdcCompanyId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasMany(e => e.OnboardingHistories)
+                    .WithOne(h => h.BdcCompany)
+                    .HasForeignKey(h => h.BdcCompanyId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // BDC Branch configuration
+            builder.Entity<BdcBranch>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.BranchName).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.Address).IsRequired().HasMaxLength(300);
+                entity.Property(e => e.State).IsRequired().HasMaxLength(100);
+                entity.Property(e => e.City).IsRequired().HasMaxLength(100);
+                entity.HasIndex(e => e.BdcCompanyId);
+            });
+
+            // BDC Director configuration
+            builder.Entity<BdcDirector>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.FullName).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.BvnLast4).HasMaxLength(4);
+                entity.Property(e => e.NinLast4).HasMaxLength(4);
+                entity.HasIndex(e => e.BdcCompanyId);
+            });
+
+            // BDC Onboarding History configuration
+            builder.Entity<BdcOnboardingHistory>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Action).IsRequired().HasMaxLength(100);
+                entity.HasIndex(e => new { e.BdcCompanyId, e.CreatedAt });
             });
 
             // BDC Document configuration
