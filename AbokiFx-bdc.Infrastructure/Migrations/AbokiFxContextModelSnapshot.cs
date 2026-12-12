@@ -108,6 +108,60 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.ToTable("AspNetBDCUsers", (string)null);
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcBranch", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BranchName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHeadOffice")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BdcCompanyId");
+
+                    b.ToTable("BdcBranches");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcCompany", b =>
                 {
                     b.Property<string>("Id")
@@ -117,9 +171,15 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
 
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("int");
+
                     b.Property<string>("CacRegistrationNumber")
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
+
+                    b.Property<string>("CbnLicenseNumber")
+                        .HasColumnType("longtext");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -144,6 +204,12 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("varchar(256)");
+
+                    b.Property<int>("OnboardingStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OperationalStatus")
+                        .HasColumnType("int");
 
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("longtext");
@@ -170,6 +236,10 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyName");
@@ -178,6 +248,66 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("BdcCompanies");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcDirector", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BvnLast4")
+                        .HasMaxLength(4)
+                        .HasColumnType("varchar(4)");
+
+                    b.Property<string>("BvnProtected")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("NinLast4")
+                        .HasMaxLength(4)
+                        .HasColumnType("varchar(4)");
+
+                    b.Property<string>("NinProtected")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("VerifiedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("VerifiedByUserId")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BdcCompanyId");
+
+                    b.ToTable("BdcDirectors");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcDocument", b =>
@@ -232,6 +362,42 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.HasIndex("BdcCompanyId", "DocumentType");
 
                     b.ToTable("BdcDocuments");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcOnboardingHistory", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActorUserId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FromStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ToStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BdcCompanyId", "CreatedAt");
+
+                    b.ToTable("BdcOnboardingHistories");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Card", b =>
@@ -570,19 +736,38 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("varchar(255)");
 
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("ActivityDescription")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("BdcCompanyId")
                         .HasColumnType("longtext");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("EntityId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("EntityName")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("IpAddress")
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<string>("UserId")
+                    b.Property<string>("Metadata")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Outcome")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("UserId")
                         .HasColumnType("varchar(255)");
 
                     b.HasKey("Id");
@@ -792,10 +977,43 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("BdcCompany");
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcBranch", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany("Branches")
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcDirector", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany("Directors")
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcDocument", b =>
                 {
                     b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
                         .WithMany("Documents")
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcOnboardingHistory", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany("OnboardingHistories")
                         .HasForeignKey("BdcCompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -873,9 +1091,7 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                 {
                     b.HasOne("AbokiFx_bdc.Domain.Entities.AbokiFxUser", "User")
                         .WithMany("ActivityLogs")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("UserId");
 
                     b.Navigation("User");
                 });
@@ -963,7 +1179,13 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcCompany", b =>
                 {
+                    b.Navigation("Branches");
+
+                    b.Navigation("Directors");
+
                     b.Navigation("Documents");
+
+                    b.Navigation("OnboardingHistories");
 
                     b.Navigation("Users");
 

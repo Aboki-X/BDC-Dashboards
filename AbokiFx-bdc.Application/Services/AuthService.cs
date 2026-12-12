@@ -390,7 +390,7 @@ namespace AbokiFx_bdc.Application.Services
             }
         }
 
-        private Task<string> GenerateJwtTokenAsync(AbokiFxUser user, string role, string? companyId)
+        private async Task<string> GenerateJwtTokenAsync(AbokiFxUser user, string role, string? companyId)
         {
             try
             {
@@ -398,10 +398,22 @@ namespace AbokiFx_bdc.Application.Services
                 {
                     new Claim(ClaimTypes.NameIdentifier, user.Id),
                     new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
-                    new Claim(ClaimTypes.Role, role),
                     new Claim("FullName", $"{user.FirstName} {user.LastName}".Trim()),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
                 };
+
+                var roles = await _authRepository.GetRolesAsync(user);
+                if (roles.Any())
+                {
+                    foreach (var r in roles)
+                    {
+                        claims.Add(new Claim(ClaimTypes.Role, r));
+                    }
+                }
+                else if (!string.IsNullOrEmpty(role))
+                {
+                    claims.Add(new Claim(ClaimTypes.Role, role));
+                }
 
                 if (!string.IsNullOrEmpty(companyId))
                 {
@@ -419,7 +431,7 @@ namespace AbokiFx_bdc.Application.Services
                     expires: DateTime.UtcNow.AddHours(24),
                     signingCredentials: credentials);
 
-                return Task.FromResult(new JwtSecurityTokenHandler().WriteToken(token));
+                return new JwtSecurityTokenHandler().WriteToken(token);
             }
             catch (Exception ex)
             {
