@@ -27,6 +27,8 @@ namespace AbokiFx_bdc.Domain.Contracts
         IGenericRepository<BenchmarkRate> BenchmarkRates { get; }
         IGenericRepository<BdcFxRate> BdcFxRates { get; }
         IGenericRepository<BdcFxRateHistory> BdcFxRateHistories { get; }
+        IGenericRepository<CashPickupRequest> CashPickupRequests { get; }
+        IGenericRepository<CashPickupValidationLog> CashPickupValidationLogs { get; }
         INigeriaLocationRepository NigeriaLocations { get; }
         Task<int> CommitAsync();
     }

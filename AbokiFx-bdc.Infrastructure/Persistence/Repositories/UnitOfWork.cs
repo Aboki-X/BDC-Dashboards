@@ -38,6 +38,8 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
             BenchmarkRates = new GenericRepository<BenchmarkRate>(_context);
             BdcFxRates = new GenericRepository<BdcFxRate>(_context);
             BdcFxRateHistories = new GenericRepository<BdcFxRateHistory>(_context);
+            CashPickupRequests = new GenericRepository<CashPickupRequest>(_context);
+            CashPickupValidationLogs = new GenericRepository<CashPickupValidationLog>(_context);
             NigeriaLocations = new NigeriaLocationRepository(_context);
         }
 
@@ -64,6 +66,8 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.Repositories
         public IGenericRepository<BenchmarkRate> BenchmarkRates { get; }
         public IGenericRepository<BdcFxRate> BdcFxRates { get; }
         public IGenericRepository<BdcFxRateHistory> BdcFxRateHistories { get; }
+        public IGenericRepository<CashPickupRequest> CashPickupRequests { get; }
+        public IGenericRepository<CashPickupValidationLog> CashPickupValidationLogs { get; }
         public INigeriaLocationRepository NigeriaLocations { get; }
 
         public async Task<int> CommitAsync()

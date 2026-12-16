@@ -104,6 +104,7 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
             services.AddScoped<ILedgerService, LedgerService>();
             services.AddScoped<IFinancialAccountService, FinancialAccountService>();
             services.AddScoped<IFxRateService, FxRateService>();
+            services.AddScoped<ISalesAndPickupService, SalesAndPickupService>();
         }
 
         public static IHostBuilder UseSerilogLogging(this IHostBuilder builder)

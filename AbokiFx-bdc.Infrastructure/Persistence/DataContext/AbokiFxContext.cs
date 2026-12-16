@@ -27,6 +27,8 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
         public DbSet<BenchmarkRate> BenchmarkRates { get; set; }
         public DbSet<BdcFxRate> BdcFxRates { get; set; }
         public DbSet<BdcFxRateHistory> BdcFxRateHistories { get; set; }
+        public DbSet<CashPickupRequest> CashPickupRequests { get; set; }
+        public DbSet<CashPickupValidationLog> CashPickupValidationLogs { get; set; }
         public DbSet<Card> Cards { get; set; }
         public DbSet<Currency> Currencies { get; set; }
         public DbSet<CurrencyPair> CurrencyPairs { get; set; }
@@ -245,6 +247,25 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
+            builder.Entity<CashPickupRequest>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Amount).HasPrecision(18, 4);
+                entity.HasIndex(e => e.TransactionReference).IsUnique();
+                entity.HasIndex(e => e.CodeHash).IsUnique();
+                entity.HasIndex(e => new { e.BdcCompanyId, e.Status });
+                entity.HasMany(e => e.ValidationLogs)
+                    .WithOne(v => v.CashPickupRequest)
+                    .HasForeignKey(v => v.CashPickupRequestId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<CashPickupValidationLog>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => new { e.CashPickupRequestId, e.CreatedAt });
+            });
+
             builder.Entity<BdcFxRateHistory>(entity =>
             {
                 entity.HasKey(e => e.Id);
@@ -257,6 +278,25 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
                     .WithMany()
                     .HasForeignKey(e => e.BdcCompanyId)
                     .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<CashPickupRequest>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Amount).HasPrecision(18, 4);
+                entity.HasIndex(e => e.TransactionReference).IsUnique();
+                entity.HasIndex(e => e.CodeHash).IsUnique();
+                entity.HasIndex(e => new { e.BdcCompanyId, e.Status });
+                entity.HasMany(e => e.ValidationLogs)
+                    .WithOne(v => v.CashPickupRequest)
+                    .HasForeignKey(v => v.CashPickupRequestId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<CashPickupValidationLog>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => new { e.CashPickupRequestId, e.CreatedAt });
             });
 
             // Transaction configuration

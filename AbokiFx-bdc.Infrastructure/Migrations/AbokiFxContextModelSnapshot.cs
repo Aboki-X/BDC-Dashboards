@@ -668,6 +668,112 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.ToTable("Cards");
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CashPickupRequest", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("ConsumedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FailureReason")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsConsumed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("LedgerJournalId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ReleaseIdempotencyKey")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ReleaseReference")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TransactionReference")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodeHash")
+                        .IsUnique();
+
+                    b.HasIndex("TransactionReference")
+                        .IsUnique();
+
+                    b.HasIndex("BdcCompanyId", "Status");
+
+                    b.ToTable("CashPickupRequests");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CashPickupValidationLog", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ActorUserId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("CashPickupRequestId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsSuccess")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CashPickupRequestId", "CreatedAt");
+
+                    b.ToTable("CashPickupValidationLogs");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Currency", b =>
                 {
                     b.Property<string>("Id")
@@ -1081,6 +1187,12 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)");
 
+                    b.Property<decimal?>("AppliedFxRate")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
@@ -1089,6 +1201,9 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("Narration")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("OperationalReference")
                         .HasColumnType("longtext");
 
                     b.Property<string>("Reference")
@@ -1100,6 +1215,9 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
 
                     b.Property<int>("Type")
                         .HasColumnType("int");
+
+                    b.Property<decimal?>("UsdAmount")
+                        .HasColumnType("decimal(65,30)");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -1479,6 +1597,28 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("Wallet");
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CashPickupRequest", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CashPickupValidationLog", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.CashPickupRequest", "CashPickupRequest")
+                        .WithMany("ValidationLogs")
+                        .HasForeignKey("CashPickupRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CashPickupRequest");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CurrencyPair", b =>
                 {
                     b.HasOne("AbokiFx_bdc.Domain.Entities.Currency", "FromCurrency")
@@ -1668,6 +1808,11 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("Users");
 
                     b.Navigation("Wallets");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.CashPickupRequest", b =>
+                {
+                    b.Navigation("ValidationLogs");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerAccount", b =>
