@@ -18,6 +18,15 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
         public DbSet<NigeriaState> NigeriaStates { get; set; }
 
         public DbSet<Wallet> Wallets { get; set; }
+        public DbSet<MasterUsdFloat> MasterUsdFloats { get; set; }
+        public DbSet<BdcUsdAllocation> BdcUsdAllocations { get; set; }
+        public DbSet<BdcUsdAllocationHistory> BdcUsdAllocationHistories { get; set; }
+        public DbSet<LedgerAccount> LedgerAccounts { get; set; }
+        public DbSet<LedgerJournal> LedgerJournals { get; set; }
+        public DbSet<LedgerEntry> LedgerEntries { get; set; }
+        public DbSet<BenchmarkRate> BenchmarkRates { get; set; }
+        public DbSet<BdcFxRate> BdcFxRates { get; set; }
+        public DbSet<BdcFxRateHistory> BdcFxRateHistories { get; set; }
         public DbSet<Card> Cards { get; set; }
         public DbSet<Currency> Currencies { get; set; }
         public DbSet<CurrencyPair> CurrencyPairs { get; set; }
@@ -145,17 +154,108 @@ namespace AbokiFx_bdc.Infrastructure.Persistence.DataContext
 
                 entity.HasIndex(e => new { e.UserId, e.Currency });
                 entity.HasIndex(e => new { e.BdcCompanyId, e.Currency });
-
-                entity.HasOne(w => w.User)
+                entity.Property(e => e.ProviderReportedBalance).HasPrecision(18, 4);
+                entity.HasOne(e => e.User)
                     .WithMany(u => u.Wallets)
-                    .HasForeignKey(w => w.UserId)
+                    .HasForeignKey(e => e.UserId)
                     .IsRequired(false)
-                    .OnDelete(DeleteBehavior.Cascade);
-
-                entity.HasOne(w => w.BdcCompany)
+                    .OnDelete(DeleteBehavior.SetNull);
+                entity.HasOne(e => e.BdcCompany)
                     .WithMany(c => c.Wallets)
-                    .HasForeignKey(w => w.BdcCompanyId)
+                    .HasForeignKey(e => e.BdcCompanyId)
                     .IsRequired(false)
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            builder.Entity<MasterUsdFloat>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.TotalFloatUsd).HasPrecision(18, 4);
+                entity.Property(e => e.AllocatedFloatUsd).HasPrecision(18, 4);
+                entity.Property(e => e.AvailableFloatUsd).HasPrecision(18, 4);
+                entity.Property(e => e.UtilisedFloatUsd).HasPrecision(18, 4);
+            });
+
+            builder.Entity<BdcUsdAllocation>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.BdcCompanyId).IsUnique();
+                entity.Property(e => e.AllocatedUsd).HasPrecision(18, 4);
+                entity.Property(e => e.AvailableUsd).HasPrecision(18, 4);
+                entity.Property(e => e.UtilisedUsd).HasPrecision(18, 4);
+            });
+
+            builder.Entity<BdcUsdAllocationHistory>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.IdempotencyKey).IsUnique();
+                entity.HasIndex(e => new { e.BdcCompanyId, e.CreatedAt });
+                entity.Property(e => e.AmountUsd).HasPrecision(18, 4);
+            });
+
+            builder.Entity<LedgerAccount>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.AccountCode).IsUnique();
+                entity.HasIndex(e => new { e.BdcCompanyId, e.Currency });
+                entity.Property(e => e.Balance).HasPrecision(18, 4);
+            });
+
+            builder.Entity<LedgerJournal>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => e.Reference).IsUnique();
+                entity.HasIndex(e => e.IdempotencyKey).IsUnique();
+                entity.HasIndex(e => new { e.BdcCompanyId, e.PostedAt });
+                entity.HasMany(e => e.Entries)
+                    .WithOne(en => en.Journal)
+                    .HasForeignKey(en => en.JournalId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<LedgerEntry>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Amount).HasPrecision(18, 4);
+                entity.HasOne(e => e.LedgerAccount)
+                    .WithMany(a => a.Entries)
+                    .HasForeignKey(e => e.LedgerAccountId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<BenchmarkRate>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Rate).HasPrecision(18, 4);
+                entity.Property(e => e.CurrencyPair).IsRequired().HasMaxLength(20);
+                entity.HasIndex(e => new { e.CurrencyPair, e.IsCurrent });
+            });
+
+            builder.Entity<BdcFxRate>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.PublishedRate).HasPrecision(18, 4);
+                entity.Property(e => e.BenchmarkRateUsed).HasPrecision(18, 4);
+                entity.Property(e => e.SpreadPercentage).HasPrecision(18, 4);
+                entity.HasIndex(e => new { e.BdcCompanyId, e.CurrencyPair }).IsUnique();
+                entity.HasIndex(e => e.IdempotencyKey).IsUnique();
+                entity.HasOne(e => e.BdcCompany)
+                    .WithMany()
+                    .HasForeignKey(e => e.BdcCompanyId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<BdcFxRateHistory>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.PreviousRate).HasPrecision(18, 4);
+                entity.Property(e => e.NewRate).HasPrecision(18, 4);
+                entity.Property(e => e.BenchmarkRateUsed).HasPrecision(18, 4);
+                entity.Property(e => e.SpreadPercentage).HasPrecision(18, 4);
+                entity.HasIndex(e => new { e.BdcCompanyId, e.PublishedAt });
+                entity.HasOne(e => e.BdcCompany)
+                    .WithMany()
+                    .HasForeignKey(e => e.BdcCompanyId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
 

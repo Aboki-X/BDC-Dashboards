@@ -18,6 +18,15 @@ namespace AbokiFx_bdc.Domain.Contracts
         IGenericRepository<BdcBranch> BdcBranches { get; }
         IGenericRepository<BdcDirector> BdcDirectors { get; }
         IGenericRepository<BdcOnboardingHistory> BdcOnboardingHistories { get; }
+        IGenericRepository<MasterUsdFloat> MasterUsdFloats { get; }
+        IGenericRepository<BdcUsdAllocation> BdcUsdAllocations { get; }
+        IGenericRepository<BdcUsdAllocationHistory> BdcUsdAllocationHistories { get; }
+        IGenericRepository<LedgerAccount> LedgerAccounts { get; }
+        IGenericRepository<LedgerJournal> LedgerJournals { get; }
+        IGenericRepository<LedgerEntry> LedgerEntries { get; }
+        IGenericRepository<BenchmarkRate> BenchmarkRates { get; }
+        IGenericRepository<BdcFxRate> BdcFxRates { get; }
+        IGenericRepository<BdcFxRateHistory> BdcFxRateHistories { get; }
         INigeriaLocationRepository NigeriaLocations { get; }
         Task<int> CommitAsync();
     }

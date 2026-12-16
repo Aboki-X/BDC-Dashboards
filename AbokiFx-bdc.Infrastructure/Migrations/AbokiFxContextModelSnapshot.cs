@@ -364,6 +364,105 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.ToTable("BdcDocuments");
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcFxRate", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("BenchmarkRateUsed")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int>("ComplianceStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CurrencyPair")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("PublishedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PublishedByUserId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("PublishedRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal>("SpreadPercentage")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.HasIndex("BdcCompanyId", "CurrencyPair")
+                        .IsUnique();
+
+                    b.ToTable("BdcFxRates");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcFxRateHistory", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("BenchmarkRateUsed")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("CurrencyPair")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("NewRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal?>("PreviousRate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<DateTime>("PublishedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PublishedByUserId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("SpreadPercentage")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BdcCompanyId", "PublishedAt");
+
+                    b.ToTable("BdcFxRateHistories");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcOnboardingHistory", b =>
                 {
                     b.Property<string>("Id")
@@ -398,6 +497,130 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.HasIndex("BdcCompanyId", "CreatedAt");
 
                     b.ToTable("BdcOnboardingHistories");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcUsdAllocation", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("AllocatedUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal>("AvailableUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("UtilisedUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BdcCompanyId")
+                        .IsUnique();
+
+                    b.ToTable("BdcUsdAllocations");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcUsdAllocationHistory", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("AdminUserId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal>("AmountUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.HasIndex("BdcCompanyId", "CreatedAt");
+
+                    b.ToTable("BdcUsdAllocationHistories");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BenchmarkRate", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("CurrencyPair")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime>("EffectiveAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsCurrent")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("PublishedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("Rate")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CurrencyPair", "IsCurrent");
+
+                    b.ToTable("BenchmarkRates");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Card", b =>
@@ -502,6 +725,173 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.HasIndex("ToCurrencyId");
 
                     b.ToTable("CurrencyPairs");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerAccount", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AccountCode")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AccountName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("AccountType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Balance")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountCode")
+                        .IsUnique();
+
+                    b.HasIndex("BdcCompanyId", "Currency");
+
+                    b.ToTable("LedgerAccounts");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerEntry", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("EntryType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("JournalId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("LedgerAccountId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JournalId");
+
+                    b.HasIndex("LedgerAccountId");
+
+                    b.ToTable("LedgerEntries");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerJournal", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("BdcCompanyId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IdempotencyKey")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("PostedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PostedByUserId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ReversalOfJournalId")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
+
+                    b.HasIndex("Reference")
+                        .IsUnique();
+
+                    b.HasIndex("BdcCompanyId", "PostedAt");
+
+                    b.ToTable("LedgerJournals");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.MasterUsdFloat", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("AllocatedFloatUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<decimal>("AvailableFloatUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("TotalFloatUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("UtilisedFloatUsd")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MasterUsdFloats");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.NigeriaState", b =>
@@ -809,8 +1199,15 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Property<string>("Provider")
                         .HasColumnType("longtext");
 
+                    b.Property<decimal>("ProviderReportedBalance")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("UserId")
                         .HasColumnType("varchar(255)");
@@ -1010,10 +1407,54 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("BdcCompany");
                 });
 
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcFxRate", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcFxRateHistory", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcOnboardingHistory", b =>
                 {
                     b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
                         .WithMany("OnboardingHistories")
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcUsdAllocation", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.BdcUsdAllocationHistory", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
                         .HasForeignKey("BdcCompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1055,6 +1496,43 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("FromCurrency");
 
                     b.Navigation("ToCurrency");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerAccount", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId");
+
+                    b.Navigation("BdcCompany");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerEntry", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.LedgerJournal", "Journal")
+                        .WithMany("Entries")
+                        .HasForeignKey("JournalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.LedgerAccount", "LedgerAccount")
+                        .WithMany("Entries")
+                        .HasForeignKey("LedgerAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Journal");
+
+                    b.Navigation("LedgerAccount");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerJournal", b =>
+                {
+                    b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
+                        .WithMany()
+                        .HasForeignKey("BdcCompanyId");
+
+                    b.Navigation("BdcCompany");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.SavedAccount", b =>
@@ -1101,12 +1579,12 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.HasOne("AbokiFx_bdc.Domain.Entities.BdcCompany", "BdcCompany")
                         .WithMany("Wallets")
                         .HasForeignKey("BdcCompanyId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("AbokiFx_bdc.Domain.Entities.AbokiFxUser", "User")
                         .WithMany("Wallets")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("BdcCompany");
 
@@ -1190,6 +1668,16 @@ namespace AbokiFx_bdc.Infrastructure.Migrations
                     b.Navigation("Users");
 
                     b.Navigation("Wallets");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerAccount", b =>
+                {
+                    b.Navigation("Entries");
+                });
+
+            modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.LedgerJournal", b =>
+                {
+                    b.Navigation("Entries");
                 });
 
             modelBuilder.Entity("AbokiFx_bdc.Domain.Entities.Wallet", b =>

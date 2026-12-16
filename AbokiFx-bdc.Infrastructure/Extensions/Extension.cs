@@ -100,6 +100,10 @@ namespace AbokiFx_bdc.Infrastructure.Extensions
             services.AddScoped<IOtpService, OtpService>();
             services.AddScoped<IAuditService, AuditService>();
             services.AddScoped<ICurrentTenantService, CurrentTenantService>();
+            services.AddScoped<IAnchorApiService, AbokiFx_bdc.Infrastructure.Integrations.Anchor.AnchorSandboxService>();
+            services.AddScoped<ILedgerService, LedgerService>();
+            services.AddScoped<IFinancialAccountService, FinancialAccountService>();
+            services.AddScoped<IFxRateService, FxRateService>();
         }
 
         public static IHostBuilder UseSerilogLogging(this IHostBuilder builder)

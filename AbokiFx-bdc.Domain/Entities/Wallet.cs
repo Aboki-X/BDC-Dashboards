@@ -18,6 +18,7 @@ namespace AbokiFx_bdc.Domain.Entities
         public WalletType WalletType { get; set; } = WalletType.Both;
 
         public decimal Balance { get; set; } = 0m;
+        public decimal ProviderReportedBalance { get; set; } = 0m;
 
         public string Currency { get; set; } = "NGN";
 
@@ -30,6 +31,7 @@ namespace AbokiFx_bdc.Domain.Entities
         public string? Provider { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
 
         public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
     }
